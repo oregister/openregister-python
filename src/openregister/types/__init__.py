@@ -72,6 +72,9 @@ from .search_autocomplete_companies_v1_response import (
 from .transparenzregister_set_credentials_v1_params import (
     TransparenzregisterSetCredentialsV1Params as TransparenzregisterSetCredentialsV1Params,
 )
+from .transparenzregister_list_credentials_v1_response import (
+    TransparenzregisterListCredentialsV1Response as TransparenzregisterListCredentialsV1Response,
+)
 
 # Rebuild cyclical models only after all modules are imported.
 # This ensures that, when building the deferred (due to cyclical references) model schema,

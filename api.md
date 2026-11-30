@@ -110,8 +110,16 @@ Methods:
 
 # Transparenzregister
 
+Types:
+
+```python
+from openregister.types import TransparenzregisterListCredentialsV1Response
+```
+
 Methods:
 
+- <code title="delete /v1/transparenzregister/credentials/{name}">client.transparenzregister.<a href="./src/openregister/resources/transparenzregister/transparenzregister.py">delete_credentials_v1</a>(name) -> None</code>
+- <code title="get /v1/transparenzregister/credentials">client.transparenzregister.<a href="./src/openregister/resources/transparenzregister/transparenzregister.py">list_credentials_v1</a>() -> <a href="./src/openregister/types/transparenzregister_list_credentials_v1_response.py">TransparenzregisterListCredentialsV1Response</a></code>
 - <code title="post /v1/transparenzregister/credentials">client.transparenzregister.<a href="./src/openregister/resources/transparenzregister/transparenzregister.py">set_credentials_v1</a>(\*\*<a href="src/openregister/types/transparenzregister_set_credentials_v1_params.py">params</a>) -> None</code>
 
 ## Extract

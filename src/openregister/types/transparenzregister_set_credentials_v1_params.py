@@ -19,6 +19,6 @@ class TransparenzregisterSetCredentialsV1Params(TypedDict, total=False):
 
     Allows storing multiple Transparenzregister credentials per user (e.g., for
     different accounts or clients). Defaults to 'default' if not provided. Cannot be
-    `sandbox` because that name is reserved for test-mode extracts. Example:
-    "client_a"
+    `sandbox` because that name is reserved for test-mode extracts. Letters, digits,
+    `_` and `-` only, at most 64 characters. Example: "client_a"
     """
