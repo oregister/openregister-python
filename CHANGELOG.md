@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.0](https://github.com/oregister/openregister-python/compare/v3.11.0...v3.12.0) (2026-11-30)
+
+
+### Features
+
+* list and delete Transparenzregister credentials, add authority_since to representatives ([#41](https://github.com/oregister/openregister-python/issues/41)) ([57880f2](https://github.com/oregister/openregister-python/commit/57880f2a0ec98812349f6d7981fa805192025806))
+
 ## [3.11.0](https://github.com/oregister/openregister-python/compare/v3.10.0...v3.11.0) (2026-11-05)
 
 
