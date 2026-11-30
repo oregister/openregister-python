@@ -549,6 +549,9 @@ class Representation(BaseModel):
     authority_detail: Optional[RepresentationAuthorityDetail] = None
     """Structured facts read from `authority`. Null when none are stated."""
 
+    authority_since: Optional[datetime.date] = None
+    """Date the current `authority` took effect. Null when `authority` is null."""
+
     end_date: Optional[datetime.date] = None
     """
     Date when this representative role ended (if applicable). Format: ISO 8601
