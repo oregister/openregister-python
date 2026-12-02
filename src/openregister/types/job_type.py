@@ -4,4 +4,4 @@ from typing_extensions import Literal, TypeAlias
 
 __all__ = ["JobType"]
 
-JobType: TypeAlias = Literal["company", "owners", "document"]
+JobType: TypeAlias = Literal["company", "owners", "document", "transparenzregister"]

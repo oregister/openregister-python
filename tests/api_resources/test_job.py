@@ -32,6 +32,7 @@ class TestJob:
         job = client.job.create_v1(
             company_id="company_id",
             type="company",
+            credential_name="credential_name",
             document_category="current_printout",
         )
         assert_matches_type(Job, job, path=["response"])
@@ -127,6 +128,7 @@ class TestAsyncJob:
         job = await async_client.job.create_v1(
             company_id="company_id",
             type="company",
+            credential_name="credential_name",
             document_category="current_printout",
         )
         assert_matches_type(Job, job, path=["response"])
