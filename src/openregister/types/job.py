@@ -9,6 +9,7 @@ from .job_type import JobType
 from .job_document_category import JobDocumentCategory
 from .company_get_owners_v1_response import CompanyGetOwnersV1Response
 from .company_get_details_v1_response import CompanyGetDetailsV1Response
+from .transparenzregister.transparenzregister_extract import TransparenzregisterExtract
 
 __all__ = ["Job", "Results", "ResultsDocument"]
 
@@ -36,6 +37,12 @@ class Results(BaseModel):
     owners: Optional[CompanyGetOwnersV1Response] = None
     """The refreshed owners of an `owners` job."""
 
+    transparenzregister: Optional[TransparenzregisterExtract] = None
+    """
+    Transparenzregister extract resource including processing state, parsed report,
+    and downloadable documents.
+    """
+
 
 class Job(BaseModel):
     id: str
@@ -58,11 +65,16 @@ class Job(BaseModel):
 
     finished_at: Optional[datetime] = None
 
-    reason: Optional[Literal["not_available", "timeout", "internal_error"]] = None
+    reason: Optional[Literal["not_available", "timeout", "forbidden", "ambiguous", "internal_error"]] = None
     """Why a failed job failed:
 
-    - `not_available`: the register holds no such document for this company.
-    - `timeout`: the Handelsregister did not answer in time; try again later.
+    - `not_available`: the register holds no such document for this company, or the
+      Transparenzregister has no entry for it.
+    - `timeout`: the Handelsregister or the Transparenzregister did not answer in
+      time; try again later.
+    - `forbidden`: the Transparenzregister rejected the credentials, or they were
+      deleted before the job used them.
+    - `ambiguous`: several Transparenzregister entries matched the company.
     - `internal_error`: any other failure.
     """
 

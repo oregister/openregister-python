@@ -16,4 +16,12 @@ class JobCreateV1Params(TypedDict, total=False):
 
     type: Required[JobType]
 
+    credential_name: str
+    """
+    Name of the stored Transparenzregister credentials a `transparenzregister` job
+    orders with, as stored with `POST /v1/transparenzregister/credentials`. Defaults
+    to `default`; `sandbox` uses the Transparenzregister test environment. Only
+    allowed for `transparenzregister` jobs. Example: default
+    """
+
     document_category: JobDocumentCategory

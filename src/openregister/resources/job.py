@@ -48,6 +48,7 @@ class JobResource(SyncAPIResource):
         *,
         company_id: str,
         type: JobType,
+        credential_name: str | Omit = omit,
         document_category: JobDocumentCategory | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -70,6 +71,12 @@ class JobResource(SyncAPIResource):
           `GET /v1/company/{company_id}/owners?realtime=true`.
         - `document`: fetches one document, like `GET /v1/document`. Requires
           `document_category`.
+        - `transparenzregister`: orders the company's Transparenzregister extract with
+          your stored credentials, like `POST /v1/transparenzregister/extracts` followed
+          by polling `GET /v1/transparenzregister/extracts/{extract_id}`. Takes
+          `credential_name` (default `default`); `sandbox` uses the Transparenzregister
+          test environment and its fixed test company. The Transparenzregister charges
+          its fee to your account when the documents are ordered.
 
         Follow a job either way, or both:
 
@@ -82,10 +89,16 @@ class JobResource(SyncAPIResource):
 
         Jobs are available on paid plans. A completed job costs what the same request
         with `realtime=true` costs: 20 credits for `company` and `owners`, 10 for
-        `document`. Failed jobs and polling are free.
+        `document`, and 25 for `transparenzregister` like an extract order (`sandbox`
+        jobs are free). Failed jobs and polling are free.
 
         Args:
           company_id: Unique company identifier. Example: DE-HRB-F1103-267645
+
+          credential_name: Name of the stored Transparenzregister credentials a `transparenzregister` job
+              orders with, as stored with `POST /v1/transparenzregister/credentials`. Defaults
+              to `default`; `sandbox` uses the Transparenzregister test environment. Only
+              allowed for `transparenzregister` jobs. Example: default
 
           extra_headers: Send extra headers
 
@@ -101,6 +114,7 @@ class JobResource(SyncAPIResource):
                 {
                     "company_id": company_id,
                     "type": type,
+                    "credential_name": credential_name,
                     "document_category": document_category,
                 },
                 job_create_v1_params.JobCreateV1Params,
@@ -133,6 +147,9 @@ class JobResource(SyncAPIResource):
           `GET /v1/company/{company_id}`.
         - `owners` jobs return `results.owners`, the same as
           `GET /v1/company/{company_id}/owners`.
+        - `transparenzregister` jobs return `results.transparenzregister`, the same as
+          `GET /v1/transparenzregister/extracts/{extract_id}`; the extract stays
+          available there by its `id`.
 
         Results are returned for 12 hours after the job finished (`expires_at`); after
         that, `results` is null and the regular endpoints serve the data.
@@ -182,6 +199,7 @@ class AsyncJobResource(AsyncAPIResource):
         *,
         company_id: str,
         type: JobType,
+        credential_name: str | Omit = omit,
         document_category: JobDocumentCategory | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -204,6 +222,12 @@ class AsyncJobResource(AsyncAPIResource):
           `GET /v1/company/{company_id}/owners?realtime=true`.
         - `document`: fetches one document, like `GET /v1/document`. Requires
           `document_category`.
+        - `transparenzregister`: orders the company's Transparenzregister extract with
+          your stored credentials, like `POST /v1/transparenzregister/extracts` followed
+          by polling `GET /v1/transparenzregister/extracts/{extract_id}`. Takes
+          `credential_name` (default `default`); `sandbox` uses the Transparenzregister
+          test environment and its fixed test company. The Transparenzregister charges
+          its fee to your account when the documents are ordered.
 
         Follow a job either way, or both:
 
@@ -216,10 +240,16 @@ class AsyncJobResource(AsyncAPIResource):
 
         Jobs are available on paid plans. A completed job costs what the same request
         with `realtime=true` costs: 20 credits for `company` and `owners`, 10 for
-        `document`. Failed jobs and polling are free.
+        `document`, and 25 for `transparenzregister` like an extract order (`sandbox`
+        jobs are free). Failed jobs and polling are free.
 
         Args:
           company_id: Unique company identifier. Example: DE-HRB-F1103-267645
+
+          credential_name: Name of the stored Transparenzregister credentials a `transparenzregister` job
+              orders with, as stored with `POST /v1/transparenzregister/credentials`. Defaults
+              to `default`; `sandbox` uses the Transparenzregister test environment. Only
+              allowed for `transparenzregister` jobs. Example: default
 
           extra_headers: Send extra headers
 
@@ -235,6 +265,7 @@ class AsyncJobResource(AsyncAPIResource):
                 {
                     "company_id": company_id,
                     "type": type,
+                    "credential_name": credential_name,
                     "document_category": document_category,
                 },
                 job_create_v1_params.JobCreateV1Params,
@@ -267,6 +298,9 @@ class AsyncJobResource(AsyncAPIResource):
           `GET /v1/company/{company_id}`.
         - `owners` jobs return `results.owners`, the same as
           `GET /v1/company/{company_id}/owners`.
+        - `transparenzregister` jobs return `results.transparenzregister`, the same as
+          `GET /v1/transparenzregister/extracts/{extract_id}`; the extract stays
+          available there by its `id`.
 
         Results are returned for 12 hours after the job finished (`expires_at`); after
         that, `results` is null and the regular endpoints serve the data.
