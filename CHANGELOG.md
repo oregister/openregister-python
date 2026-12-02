@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.13.0](https://github.com/oregister/openregister-python/compare/v3.12.0...v3.13.0) (2026-12-02)
+
+
+### Features
+
+* add Transparenzregister jobs ([#43](https://github.com/oregister/openregister-python/issues/43)) ([20f25c1](https://github.com/oregister/openregister-python/commit/20f25c1873cbd2adb298eed3017496ba29a1917f))
+
 ## [3.12.0](https://github.com/oregister/openregister-python/compare/v3.11.0...v3.12.0) (2026-11-30)
 
 
