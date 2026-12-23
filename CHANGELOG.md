@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.14.0](https://github.com/oregister/openregister-python/compare/v3.13.0...v3.14.0) (2026-12-23)
+
+
+### Features
+
+* add company matching ([#45](https://github.com/oregister/openregister-python/issues/45)) ([b5042f3](https://github.com/oregister/openregister-python/commit/b5042f3d96788495d1f869a2e483c950c8f48751))
+
 ## [3.13.0](https://github.com/oregister/openregister-python/compare/v3.12.0...v3.13.0) (2026-12-02)
 
 
