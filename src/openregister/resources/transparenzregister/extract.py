@@ -55,23 +55,7 @@ class ExtractResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ExtractCreateV1Response:
         """
-        Submit a Transparenzregister extract request and return an extract resource with
-        processing status.
-
-        Sandbox integration testing (recommended for all non-production testing):
-
-        - Send `X-Credential-Name: sandbox`.
-        - Do not send `company_id` (an empty body `{}` is valid).
-        - OpenRegister uses the Transparenzregister test environment and built-in test
-          authentication.
-        - The request is submitted with the fixed test EKRN `DE727032388716`.
-        - The response has `company_id: null`.
-
-        Production usage:
-
-        - Always set `X-Credential-Name` to `default` or another stored credential name.
-        - `company_id` is required and must resolve to exactly one Transparenzregister
-          legal entity.
+        Submit Transparenzregister extract request
 
         Args:
           company_id: Unique company identifier. Required unless `X-Credential-Name` is set to
@@ -107,15 +91,8 @@ class ExtractResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TransparenzregisterExtract:
-        """Get the results of a Transparenzregister extract request.
-
-        This endpoint handles
-        all internal complexity including polling request status, selecting all
-        available documents, creating Transparenzregister baskets, and returning
-        download URLs when ready. If the request is still processing, it will return a
-        pending status. Polling reuses the credential mode stored on the extract at
-        create time. Sandbox extracts keep using the Transparenzregister test client
-        automatically; no credential header is accepted on this endpoint.
+        """
+        Get Transparenzregister extract
 
         Args:
           extra_headers: Send extra headers
@@ -170,23 +147,7 @@ class AsyncExtractResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ExtractCreateV1Response:
         """
-        Submit a Transparenzregister extract request and return an extract resource with
-        processing status.
-
-        Sandbox integration testing (recommended for all non-production testing):
-
-        - Send `X-Credential-Name: sandbox`.
-        - Do not send `company_id` (an empty body `{}` is valid).
-        - OpenRegister uses the Transparenzregister test environment and built-in test
-          authentication.
-        - The request is submitted with the fixed test EKRN `DE727032388716`.
-        - The response has `company_id: null`.
-
-        Production usage:
-
-        - Always set `X-Credential-Name` to `default` or another stored credential name.
-        - `company_id` is required and must resolve to exactly one Transparenzregister
-          legal entity.
+        Submit Transparenzregister extract request
 
         Args:
           company_id: Unique company identifier. Required unless `X-Credential-Name` is set to
@@ -224,15 +185,8 @@ class AsyncExtractResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TransparenzregisterExtract:
-        """Get the results of a Transparenzregister extract request.
-
-        This endpoint handles
-        all internal complexity including polling request status, selecting all
-        available documents, creating Transparenzregister baskets, and returning
-        download URLs when ready. If the request is still processing, it will return a
-        pending status. Polling reuses the credential mode stored on the extract at
-        create time. Sandbox extracts keep using the Transparenzregister test client
-        automatically; no credential header is accepted on this endpoint.
+        """
+        Get Transparenzregister extract
 
         Args:
           extra_headers: Send extra headers

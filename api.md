@@ -15,6 +15,7 @@ from openregister.types import (
     SearchFindInsolvenciesV1Response,
     SearchFindPersonV1Response,
     SearchLookupCompanyByURLResponse,
+    SearchMatchCompanyV1Response,
 )
 ```
 
@@ -25,6 +26,7 @@ Methods:
 - <code title="post /v1/search/insolvency">client.search.<a href="./src/openregister/resources/search.py">find_insolvencies_v1</a>(\*\*<a href="src/openregister/types/search_find_insolvencies_v1_params.py">params</a>) -> <a href="./src/openregister/types/search_find_insolvencies_v1_response.py">SearchFindInsolvenciesV1Response</a></code>
 - <code title="post /v1/search/person">client.search.<a href="./src/openregister/resources/search.py">find_person_v1</a>(\*\*<a href="src/openregister/types/search_find_person_v1_params.py">params</a>) -> <a href="./src/openregister/types/search_find_person_v1_response.py">SearchFindPersonV1Response</a></code>
 - <code title="get /v0/search/lookup">client.search.<a href="./src/openregister/resources/search.py">lookup_company_by_url</a>(\*\*<a href="src/openregister/types/search_lookup_company_by_url_params.py">params</a>) -> <a href="./src/openregister/types/search_lookup_company_by_url_response.py">SearchLookupCompanyByURLResponse</a></code>
+- <code title="post /v1/resolve/company">client.search.<a href="./src/openregister/resources/search.py">match_company_v1</a>(\*\*<a href="src/openregister/types/search_match_company_v1_params.py">params</a>) -> <a href="./src/openregister/types/search_match_company_v1_response.py">SearchMatchCompanyV1Response</a></code>
 
 # Company
 
