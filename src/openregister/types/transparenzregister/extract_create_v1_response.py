@@ -10,11 +10,7 @@ __all__ = ["ExtractCreateV1Response"]
 
 
 class ExtractCreateV1Response(BaseModel):
-    """
-    Response from creating a Transparenzregister extract.
-    Only fields known at creation time are present.
-    Poll `GET /v1/transparenzregister/extracts/{extract_id}` to retrieve report and documents.
-    """
+    """Response from ordering a Transparenzregister extract."""
 
     id: str
     """Stable extract identifier.

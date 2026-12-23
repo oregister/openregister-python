@@ -66,16 +66,9 @@ class Job(BaseModel):
     finished_at: Optional[datetime] = None
 
     reason: Optional[Literal["not_available", "timeout", "forbidden", "ambiguous", "internal_error"]] = None
-    """Why a failed job failed:
-
-    - `not_available`: the register holds no such document for this company, or the
-      Transparenzregister has no entry for it.
-    - `timeout`: the Handelsregister or the Transparenzregister did not answer in
-      time; try again later.
-    - `forbidden`: the Transparenzregister rejected the credentials, or they were
-      deleted before the job used them.
-    - `ambiguous`: several Transparenzregister entries matched the company.
-    - `internal_error`: any other failure.
+    """
+    Why a failed job failed: `not_available`, `timeout`, `forbidden`, `ambiguous` or
+    `internal_error`.
     """
 
     results: Optional[Results] = None

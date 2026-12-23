@@ -8,6 +8,7 @@ import httpx
 
 from ..types import (
     search_find_person_v1_params,
+    search_match_company_v1_params,
     search_find_companies_v1_params,
     search_find_insolvencies_v1_params,
     search_lookup_company_by_url_params,
@@ -27,6 +28,7 @@ from .._base_client import make_request_options
 from ..types.company_search import CompanySearch
 from ..types.search_find_person_v1_response import SearchFindPersonV1Response
 from ..types.search_request_pagination_param import SearchRequestPaginationParam
+from ..types.search_match_company_v1_response import SearchMatchCompanyV1Response
 from ..types.search_find_insolvencies_v1_response import SearchFindInsolvenciesV1Response
 from ..types.search_lookup_company_by_url_response import SearchLookupCompanyByURLResponse
 from ..types.search_autocomplete_companies_v1_response import SearchAutocompleteCompaniesV1Response
@@ -277,6 +279,72 @@ class SearchResource(SyncAPIResource):
             cast_to=SearchLookupCompanyByURLResponse,
         )
 
+    def match_company_v1(
+        self,
+        *,
+        address: search_match_company_v1_params.Address | Omit = omit,
+        city: str | Omit = omit,
+        lei: str | Omit = omit,
+        name: str | Omit = omit,
+        options: search_match_company_v1_params.Options | Omit = omit,
+        register: search_match_company_v1_params.Register | Omit = omit,
+        vat_id: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SearchMatchCompanyV1Response:
+        """
+        Match a company
+
+        Args:
+          address: Address as known to you, as one line of text or as separate parts.
+
+          city:
+              City of the registered seat (Sitz). Defaults to the address city. Example:
+              "Hamburg"
+
+          lei: Legal Entity Identifier. Example: "529900G3SW56SHYNPR95"
+
+          name: Company name as known to you. Legal form suffixes and spelling variants are
+              tolerated. Example: "Mueller Maschinenbau GmbH"
+
+          options: How results are returned.
+
+          register: Register information as known to you, as one line of text or as separate parts.
+
+          vat_id: VAT identification number. Example: "DE123456789"
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._post(
+            "/v1/resolve/company",
+            body=maybe_transform(
+                {
+                    "address": address,
+                    "city": city,
+                    "lei": lei,
+                    "name": name,
+                    "options": options,
+                    "register": register,
+                    "vat_id": vat_id,
+                },
+                search_match_company_v1_params.SearchMatchCompanyV1Params,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=SearchMatchCompanyV1Response,
+        )
+
 
 class AsyncSearchResource(AsyncAPIResource):
     @cached_property
@@ -523,6 +591,72 @@ class AsyncSearchResource(AsyncAPIResource):
             cast_to=SearchLookupCompanyByURLResponse,
         )
 
+    async def match_company_v1(
+        self,
+        *,
+        address: search_match_company_v1_params.Address | Omit = omit,
+        city: str | Omit = omit,
+        lei: str | Omit = omit,
+        name: str | Omit = omit,
+        options: search_match_company_v1_params.Options | Omit = omit,
+        register: search_match_company_v1_params.Register | Omit = omit,
+        vat_id: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SearchMatchCompanyV1Response:
+        """
+        Match a company
+
+        Args:
+          address: Address as known to you, as one line of text or as separate parts.
+
+          city:
+              City of the registered seat (Sitz). Defaults to the address city. Example:
+              "Hamburg"
+
+          lei: Legal Entity Identifier. Example: "529900G3SW56SHYNPR95"
+
+          name: Company name as known to you. Legal form suffixes and spelling variants are
+              tolerated. Example: "Mueller Maschinenbau GmbH"
+
+          options: How results are returned.
+
+          register: Register information as known to you, as one line of text or as separate parts.
+
+          vat_id: VAT identification number. Example: "DE123456789"
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._post(
+            "/v1/resolve/company",
+            body=await async_maybe_transform(
+                {
+                    "address": address,
+                    "city": city,
+                    "lei": lei,
+                    "name": name,
+                    "options": options,
+                    "register": register,
+                    "vat_id": vat_id,
+                },
+                search_match_company_v1_params.SearchMatchCompanyV1Params,
+            ),
+            options=make_request_options(
+                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+            ),
+            cast_to=SearchMatchCompanyV1Response,
+        )
+
 
 class SearchResourceWithRawResponse:
     def __init__(self, search: SearchResource) -> None:
@@ -542,6 +676,9 @@ class SearchResourceWithRawResponse:
         )
         self.lookup_company_by_url = to_raw_response_wrapper(
             search.lookup_company_by_url,
+        )
+        self.match_company_v1 = to_raw_response_wrapper(
+            search.match_company_v1,
         )
 
 
@@ -564,6 +701,9 @@ class AsyncSearchResourceWithRawResponse:
         self.lookup_company_by_url = async_to_raw_response_wrapper(
             search.lookup_company_by_url,
         )
+        self.match_company_v1 = async_to_raw_response_wrapper(
+            search.match_company_v1,
+        )
 
 
 class SearchResourceWithStreamingResponse:
@@ -585,6 +725,9 @@ class SearchResourceWithStreamingResponse:
         self.lookup_company_by_url = to_streamed_response_wrapper(
             search.lookup_company_by_url,
         )
+        self.match_company_v1 = to_streamed_response_wrapper(
+            search.match_company_v1,
+        )
 
 
 class AsyncSearchResourceWithStreamingResponse:
@@ -605,4 +748,7 @@ class AsyncSearchResourceWithStreamingResponse:
         )
         self.lookup_company_by_url = async_to_streamed_response_wrapper(
             search.lookup_company_by_url,
+        )
+        self.match_company_v1 = async_to_streamed_response_wrapper(
+            search.match_company_v1,
         )

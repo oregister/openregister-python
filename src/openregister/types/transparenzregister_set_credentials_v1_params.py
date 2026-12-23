@@ -15,10 +15,8 @@ class TransparenzregisterSetCredentialsV1Params(TypedDict, total=False):
     """Username for Transparenzregister API access. Example: "compliance@example.com" """
 
     name: str
-    """Name to identify this set of credentials.
+    """Name of this credential set.
 
-    Allows storing multiple Transparenzregister credentials per user (e.g., for
-    different accounts or clients). Defaults to 'default' if not provided. Cannot be
-    `sandbox` because that name is reserved for test-mode extracts. Letters, digits,
-    `_` and `-` only, at most 64 characters. Example: "client_a"
+    Letters, digits, `_` and `-` only, at most 64 characters; `sandbox` is reserved.
+    Example: "client_a"
     """

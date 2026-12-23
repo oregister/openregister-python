@@ -64,12 +64,8 @@ class TransparenzregisterResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
-        """Permanently delete a stored Transparenzregister credential set.
-
-        The freed slot
-        counts toward the account's credential limit again. Completed extracts stay
-        retrievable. Polling an extract that is still processing under this name returns
-        `409` until credentials are stored under the same name again.
+        """
+        Delete Transparenzregister credentials
 
         Args:
           extra_headers: Send extra headers
@@ -101,10 +97,7 @@ class TransparenzregisterResource(SyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TransparenzregisterListCredentialsV1Response:
-        """
-        List the Transparenzregister credential sets stored for this account, ordered by
-        name. Passwords are never returned.
-        """
+        """List Transparenzregister credentials"""
         return self._get(
             "/v1/transparenzregister/credentials",
             options=make_request_options(
@@ -127,22 +120,15 @@ class TransparenzregisterResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Store username and password credentials for accessing the Transparenzregister
-        API. These credentials will be used for subsequent requests to retrieve company
-        documents. Credential names are user-scoped; the reserved name `sandbox` cannot
-        be used. Credentials are validated against Transparenzregister before they are
-        persisted.
+        Store Transparenzregister credentials
 
         Args:
           password: Password for Transparenzregister API access.
 
           username: Username for Transparenzregister API access. Example: "compliance@example.com"
 
-          name: Name to identify this set of credentials. Allows storing multiple
-              Transparenzregister credentials per user (e.g., for different accounts or
-              clients). Defaults to 'default' if not provided. Cannot be `sandbox` because
-              that name is reserved for test-mode extracts. Letters, digits, `_` and `-` only,
-              at most 64 characters. Example: "client_a"
+          name: Name of this credential set. Letters, digits, `_` and `-` only, at most 64
+              characters; `sandbox` is reserved. Example: "client_a"
 
           extra_headers: Send extra headers
 
@@ -205,12 +191,8 @@ class AsyncTransparenzregisterResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
-        """Permanently delete a stored Transparenzregister credential set.
-
-        The freed slot
-        counts toward the account's credential limit again. Completed extracts stay
-        retrievable. Polling an extract that is still processing under this name returns
-        `409` until credentials are stored under the same name again.
+        """
+        Delete Transparenzregister credentials
 
         Args:
           extra_headers: Send extra headers
@@ -242,10 +224,7 @@ class AsyncTransparenzregisterResource(AsyncAPIResource):
         extra_body: Body | None = None,
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TransparenzregisterListCredentialsV1Response:
-        """
-        List the Transparenzregister credential sets stored for this account, ordered by
-        name. Passwords are never returned.
-        """
+        """List Transparenzregister credentials"""
         return await self._get(
             "/v1/transparenzregister/credentials",
             options=make_request_options(
@@ -268,22 +247,15 @@ class AsyncTransparenzregisterResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Store username and password credentials for accessing the Transparenzregister
-        API. These credentials will be used for subsequent requests to retrieve company
-        documents. Credential names are user-scoped; the reserved name `sandbox` cannot
-        be used. Credentials are validated against Transparenzregister before they are
-        persisted.
+        Store Transparenzregister credentials
 
         Args:
           password: Password for Transparenzregister API access.
 
           username: Username for Transparenzregister API access. Example: "compliance@example.com"
 
-          name: Name to identify this set of credentials. Allows storing multiple
-              Transparenzregister credentials per user (e.g., for different accounts or
-              clients). Defaults to 'default' if not provided. Cannot be `sandbox` because
-              that name is reserved for test-mode extracts. Letters, digits, `_` and `-` only,
-              at most 64 characters. Example: "client_a"
+          name: Name of this credential set. Letters, digits, `_` and `-` only, at most 64
+              characters; `sandbox` is reserved. Example: "client_a"
 
           extra_headers: Send extra headers
 
